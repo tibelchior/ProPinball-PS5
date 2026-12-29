@@ -1,6 +1,6 @@
 // Pro Pinball: Fantastic Journey launch glue + controller for the installed title. The console mounts the title as /app0:
 //   /app0/FJ/            the PC game's files (FJOURNEY.EXE, winst.cfg, dat/), read only
-//   /app0/pe/            the lifted modules' PE images (generated/pe), read only
+//   /app0/pe/            the lifted modules' PE images (generated/pe), read only; without it they are made in data/pe
 //   /app0/data/          everything the port writes: fj.log (previous run fj.prev.log), settings and high scores
 // If /app0/data cannot be written, /data/propinball is used.
 #include <algorithm>
@@ -22,6 +22,7 @@
 #include <unistd.h>
 
 #include "perf_panel.h"
+#include "prepare_pe.h"
 
 #include "../../shims/input.h"
 #include "../../shims/osk.h"
@@ -239,7 +240,15 @@ extern "C" int __wrap_main(int, char**) {
     pthread_t th;
     if (pthread_create(&th, nullptr, pad_main, nullptr) != 0) note("no thread for the controller");
     ut_ps5_hide_splash();
-    static char a0[] = "fj", a2[] = "/app0/pe";
+    // A packaged build brings pe/ along; a release does not, so it is made from the player's files.
+    std::string pe = "/app0/pe";
+    if (!std::filesystem::exists(pe + "/FJOURNEY.EXE", ec) || !std::filesystem::exists(pe + "/PICN13.DLL", ec)) {
+        pe = g_data + "/pe";
+        std::filesystem::create_directories(pe, ec);
+        if (const std::string problem = prepare_pe(ut_ps5_game_dir(), pe); !problem.empty()) note("%s", problem.c_str());
+    }
+    static char a0[] = "fj", a2[512];
+    std::snprintf(a2, sizeof a2, "%s", pe.c_str());
     static char a1[64];
     std::snprintf(a1, sizeof a1, "%s", ut_ps5_game_dir());
     char* argv2[] = {a0, a1, a2, nullptr};

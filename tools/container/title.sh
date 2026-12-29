@@ -17,7 +17,7 @@ cc() { PS5_PAYLOAD_SDK="$SDK" sh "$VK/tooling/prospero-clang18" "$@"; }
 
 log "glue"
 for s in ps5_present ps5_fj; do
-    "$SDK/bin/prospero-clang++" -std=gnu++20 -O2 -g -DNDEBUG -Wall -I"$RADV/include" -c "$GLUE/$s.cpp" -o "$W/$s.o" \
+    "$SDK/bin/prospero-clang++" -std=gnu++20 -O2 -g -DNDEBUG -Wall -I"$RADV/include" -I/work/runtime/include -c "$GLUE/$s.cpp" -o "$W/$s.o" \
         > "$OUT/logs/$s.log" 2>&1 || { cat "$OUT/logs/$s.log"; exit 1; }
 done
 cc -std=c++20 -O2 -fno-exceptions -fno-rtti -c "$native/app_crt.cpp" -o "$W/app_crt.o"

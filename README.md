@@ -10,7 +10,7 @@ locally from your files and is never committed.
 
 ## Requirements
 
-- Your own Pro Pinball: Fantastic Journey CD (or an image of it).
+- Your own Pro Pinball: Fantastic Journey CD ([or an image of it](https://archive.org/download/pro-pinball-fantastic-journey-cd-expert)).
 - A PS5 that runs homebrew titles.
 - A build machine with Docker, CMake 3.25+, Ninja and Python 3 (macOS on Apple silicon was used; Linux should work).
 - The shared PS5 toolchain Docker volume with PS5_Vulkan, the ps5-payload SDK, RADV and the signing tool. It is built by
@@ -48,6 +48,12 @@ tools/lift-all.sh game/FJ
 the title step links the glue in and ends with `title: ...`.
 
 Copy `dist/PPSA99822` to `/data/homebrew/PPSA99822` on the console, rescan and launch.
+
+## Using a release
+
+Unzip it, copy `PPSA99822` to `/data/homebrew/`, then put `dat/`, `FJOURNEY.EXE`, `PICN1113.DLL` and `winst.cfg` (see
+[Game files](#game-files)) into its `FJ/` folder. Only the exact English executables the port was made from are accepted.
+Releases are made with `tools/package-release.sh <version>`.
 
 ## Controls
 
@@ -103,5 +109,5 @@ third_party/    minimp3, stb_truetype, Liberation Sans      art/   optional cons
 ## Legal
 
 Pro Pinball and Fantastic Journey belong to their owners. This project is unofficial and unaffiliated, distributes none of
-the game and requires you to own it. Project code is under the MIT licence (`LICENSE`); third-party parts are listed in
-[`NOTICE.md`](NOTICE.md).
+the game and requires you to own it. Read [`LICENSING.md`](LICENSING.md): code written for this port is MIT, but the recompiler and runtime come from a project
+with no licence. Third-party parts are listed in [`NOTICE.md`](NOTICE.md).
