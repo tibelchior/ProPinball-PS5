@@ -10,7 +10,7 @@ locally from your files and is never committed.
 
 ## Requirements
 
-- Your own Pro Pinball: Fantastic Journey CD ([or an image of it](https://archive.org/download/pro-pinball-fantastic-journey-cd-expert)).
+- Your own Pro Pinball: Fantastic Journey CD (or an image of it).
 - A PS5 that runs homebrew titles.
 - A build machine with Docker, CMake 3.25+, Ninja and Python 3 (macOS on Apple silicon was used; Linux should work).
 - The shared PS5 toolchain Docker volume with PS5_Vulkan, the ps5-payload SDK, RADV and the signing tool. It is built by
